@@ -1,0 +1,1513 @@
+<!-- =========================
+     PART A — SITE FRAMEWORK
+     (OUTPUT ONCE ONLY)
+     ========================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearson Edexcel International GCSE Biology (9–1) — Exam-Ready Notes (4BI1)</title>
+
+<style>
+:root{
+  --bg:#0b0f1a;
+  --card:#11162a;
+  --card2:#0e1324;
+  --text:#eef1ff;
+  --muted:#b9c1ff;
+  --accent:#7aa2ff;
+  --danger:#ff6b6b;
+  --border:rgba(255,255,255,0.12);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+}
+
+/* =========================
+   WATERMARK
+   ========================= */
+body::after{
+  content:"wupeggar";
+  position:fixed;
+  inset:0;
+  font-size:8rem;
+  font-weight:900;
+  color:rgba(255,255,255,0.035);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  z-index:9999;
+  transform:rotate(-20deg);
+}
+
+/* =========================
+   STICKY NAV BAR
+   ========================= */
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(11,15,26,0.9);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:10px 14px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.nav h1{
+  font-size:15px;
+  margin:0;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.search{
+  flex:1;
+  min-width:220px;
+}
+.search input{
+  width:100%;
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--card2);
+  color:var(--text);
+}
+
+button{
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--card2);
+  color:var(--text);
+  font-weight:700;
+  cursor:pointer;
+}
+button:hover{border-color:var(--accent)}
+
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:16px;
+}
+
+/* =========================
+   TOC
+   ========================= */
+#toc{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:18px;
+}
+#toc h2{
+  margin:0 0 8px 0;
+  font-size:16px;
+}
+#toc a{
+  display:block;
+  padding:6px 8px;
+  border-radius:8px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:600;
+}
+#toc a:hover{background:rgba(255,255,255,0.06)}
+
+/* =========================
+   ACCORDION BASE
+   ========================= */
+details{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  margin-bottom:14px;
+  overflow:hidden;
+}
+summary{
+  padding:14px;
+  cursor:pointer;
+  font-weight:800;
+  list-style:none;
+}
+summary::-webkit-details-marker{display:none}
+
+.section{
+  padding:14px;
+  border-top:1px solid var(--border);
+}
+.section h3{
+  margin-top:0;
+  font-size:14px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.exam{
+  background:#0a1024;
+  border-left:4px solid var(--accent);
+  padding:10px;
+  margin:10px 0;
+}
+
+.trap{
+  border-left:4px solid var(--danger);
+  background:#140c1a;
+  padding:10px;
+  margin:10px 0;
+}
+
+.quick{
+  margin-top:12px;
+  border-top:1px dashed var(--border);
+  padding-top:10px;
+}
+.answer{display:none}
+
+footer{
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  padding:20px;
+}
+</style>
+
+<script>
+/* =========================
+   GLOBAL JS (USED BY ALL PARTS)
+   ========================= */
+function expandAll(){
+  document.querySelectorAll("details").forEach(d=>d.open=true);
+}
+function collapseAll(){
+  document.querySelectorAll("details").forEach(d=>d.open=false);
+}
+function openChapter(id){
+  const d=document.getElementById(id);
+  if(d){
+    d.open=true;
+    d.scrollIntoView({behavior:"smooth"});
+  }
+}
+function toggleAnswers(btn){
+  const ans = btn.nextElementSibling;
+  ans.style.display = ans.style.display==="block" ? "none" : "block";
+}
+function searchFilter(q){
+  q=q.toLowerCase();
+  document.querySelectorAll("details").forEach(d=>{
+    const match=d.innerText.toLowerCase().includes(q);
+    d.style.display = match ? "" : "none";
+  });
+  document.querySelectorAll("#toc a").forEach(a=>{
+    const match=a.innerText.toLowerCase().includes(q);
+    a.style.display = match ? "" : "none";
+  });
+}
+</script>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <h1>Edexcel IGCSE Biology (9–1) • 4BI1</h1>
+    <div class="search">
+      <input type="text" placeholder="Search keywords…" oninput="searchFilter(this.value)">
+    </div>
+    <button onclick="expandAll()">Expand all</button>
+    <button onclick="collapseAll()">Collapse all</button>
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button>
+  </div>
+</header>
+
+<main>
+
+<div class="exam">
+<b>Advice:</b>
+memorize 👌😊😊</div>
+
+<section id="toc">
+  <h2>TABLE OF CONTENTS</h2>
+  <!-- TOC links will be populated manually in PART B -->
+</section>
+
+<!-- =====================================================
+     BIOLOGY CHAPTERS WILL BE INSERTED HERE (PART B)
+     DO NOT REMOVE THIS COMMENT
+     ===================================================== -->
+
+</main>
+
+<!-- PART C WILL CLOSE BODY & HTML -->
+
+<!-- =========================
+     PART B — BIOLOGY CONTENT
+     CHAPTERS 1–2 ONLY
+     ========================= -->
+
+<!-- =========================
+     CHAPTER 1 — CELLS & ORGANELLES
+     ========================= -->
+<details id="ch1">
+<summary>Chapter 1: Cells and Cell Structure</summary>
+
+<div class="section">
+<h3>A) Key Points (Must Memorise)</h3>
+<ul>
+<li>All living organisms are made of cells.</li>
+<li>Cells are the basic unit of life.</li>
+<li>Animal, plant and bacterial cells have different structures.</li>
+<li>Cell structure is directly linked to cell function.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions (Examiner Wording)</h3>
+<ul>
+<li><b>Cell:</b> the smallest structural and functional unit of a living organism.</li>
+<li><b>Organelle:</b> a specialised structure within a cell that carries out a specific function.</li>
+<li><b>Nucleus:</b> organelle containing genetic material that controls cell activities.</li>
+<li><b>Mitochondrion:</b> organelle where aerobic respiration occurs.</li>
+<li><b>Ribosome:</b> site of protein synthesis.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding (Step-by-Step)</h3>
+<ul>
+<li>Cells contain specialised organelles.</li>
+<li>Each organelle has a specific role, allowing division of labour.</li>
+<li>This increases efficiency of chemical reactions in the cell.</li>
+<li>Cells requiring more energy contain more mitochondria.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>D) Structures & Functions</h3>
+<ul>
+<li><b>Cell membrane:</b> controls movement of substances into and out of the cell.</li>
+<li><b>Cytoplasm:</b> site of chemical reactions controlled by enzymes.</li>
+<li><b>Nucleus:</b> contains DNA; controls protein synthesis and cell division.</li>
+<li><b>Mitochondria:</b> release energy by aerobic respiration.</li>
+<li><b>Ribosomes:</b> build proteins from amino acids.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>E) Required Practical / Skills</h3>
+<ul>
+<li>Identify cell structures on diagrams and micrographs.</li>
+<li>Compare animal and plant cells using structural features.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>F) Data & Calculations</h3>
+<ul>
+<li>No calculations required in this chapter.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>G) Common Mistakes & Examiner Traps</h3>
+<div class="trap">
+“Mitochondria make oxygen” → mitochondria release energy by aerobic respiration.
+</div>
+<div class="trap">
+“Ribosomes are in the nucleus” → ribosomes are in the cytoplasm or on rough ER.
+</div>
+</div>
+
+<div class="section">
+<h3>H) Exam Questions Bank</h3>
+<ul>
+<li>State the function of the nucleus. (2)</li>
+<li>Describe two differences between animal and plant cells. (3)</li>
+<li>Explain why muscle cells contain many mitochondria. (4)</li>
+<li>Explain how cell structure is related to function. (6)</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>I) How to Answer in the Exam</h3>
+
+<b>3-mark template</b>
+<ul>
+<li>Name structure</li>
+<li>State function</li>
+<li>Link to cell activity</li>
+</ul>
+
+<b>4-mark template</b>
+<ul>
+<li>Identify feature</li>
+<li>Describe structure</li>
+<li>Explain function</li>
+<li>Link to efficiency</li>
+</ul>
+
+<b>6-mark template</b>
+<ul>
+<li>Define key idea</li>
+<li>Describe 3 structures</li>
+<li>Link each structure to function</li>
+<li>Conclude with efficiency</li>
+</ul>
+
+<div class="exam">
+<b>Worked 6-mark example:</b><br>
+<b>Q:</b> Explain how a muscle cell is adapted for its function. (6)<br><br>
+<b>Answer:</b><br>
+Muscle cells contract to cause movement. They contain many mitochondria to release energy by aerobic respiration. This energy is required for muscle contraction. Muscle cells also contain protein fibres that slide over each other to shorten the cell. The elongated shape allows contraction in one direction. Therefore, muscle cell structure allows efficient contraction and movement.
+</div>
+
+<div class="trap">
+<b>Weak answer:</b> “Muscle cells have mitochondria and help movement.”<br>
+<b>Why it loses marks:</b> No explanation, no linking, missing keywords.<br>
+<b>Improved:</b> Include function, energy release, contraction mechanism, and conclusion.
+</div>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>What is the function of mitochondria?</li>
+<li>Where does protein synthesis occur?</li>
+<li>Why do cells have organelles?</li>
+<li>Exam-style: Explain why nerve cells have many mitochondria. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>Site of aerobic respiration.</li>
+<li>Ribosomes.</li>
+<li>To increase efficiency by division of labour.</li>
+<li>Nerve cells need energy for impulse transmission; many mitochondria release ATP for this process.</li>
+</ul>
+</div>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 2 — PLANT & BACTERIAL CELLS
+     ========================= -->
+<details id="ch2">
+<summary>Chapter 2: Plant Cells and Bacterial Cells</summary>
+
+<div class="section">
+<h3>A) Key Points (Must Memorise)</h3>
+<ul>
+<li>Plant cells contain additional structures not found in animal cells.</li>
+<li>Bacterial cells are prokaryotic and lack a nucleus.</li>
+<li>Cell structure reflects nutritional method.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions (Examiner Wording)</h3>
+<ul>
+<li><b>Prokaryotic cell:</b> cell without a nucleus; DNA is free in the cytoplasm.</li>
+<li><b>Cell wall (plant):</b> cellulose layer providing support.</li>
+<li><b>Chloroplast:</b> organelle containing chlorophyll for photosynthesis.</li>
+<li><b>Plasmid:</b> small circular DNA molecule in bacteria.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding</h3>
+<ul>
+<li>Plant cells photosynthesise, so require chloroplasts.</li>
+<li>Cell walls provide rigidity and prevent bursting.</li>
+<li>Bacteria are simpler cells adapted for rapid reproduction.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>D) Structures & Functions</h3>
+<ul>
+<li><b>Cell wall:</b> supports cell and maintains shape.</li>
+<li><b>Chloroplast:</b> absorbs light energy for photosynthesis.</li>
+<li><b>Vacuole:</b> maintains turgor pressure.</li>
+<li><b>Bacterial DNA:</b> controls cell activities.</li>
+<li><b>Plasmids:</b> carry extra genes, e.g. antibiotic resistance.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>E) Required Practical / Skills</h3>
+<ul>
+<li>Identify plant and bacterial cells from diagrams.</li>
+<li>Compare cell types using structural differences.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>F) Data & Calculations</h3>
+<ul>
+<li>No calculations required.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>G) Common Mistakes & Examiner Traps</h3>
+<div class="trap">
+“Bacteria have nuclei” → bacterial DNA is free in cytoplasm.
+</div>
+<div class="trap">
+“Cell wall controls entry” → cell membrane controls entry.
+</div>
+</div>
+
+<div class="section">
+<h3>H) Exam Questions Bank</h3>
+<ul>
+<li>State two structures found in plant cells but not animal cells. (2)</li>
+<li>Describe the structure of a bacterial cell. (3)</li>
+<li>Compare plant and bacterial cells. (4)</li>
+<li>Explain how plant cell structure enables photosynthesis. (6)</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>I) How to Answer in the Exam</h3>
+
+<b>6-mark worked example:</b>
+<div class="exam">
+<b>Q:</b> Explain how the structure of a plant cell is adapted for photosynthesis. (6)<br><br>
+<b>Answer:</b><br>
+Plant cells contain chloroplasts which contain chlorophyll to absorb light energy. Many chloroplasts are present in palisade cells near the top of the leaf, increasing light absorption. The large vacuole pushes chloroplasts to the edge of the cell, reducing diffusion distance for carbon dioxide. The thin cell wall allows light to pass through easily. Therefore plant cells are adapted to carry out photosynthesis efficiently.
+</div>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>What is the function of chloroplasts?</li>
+<li>Where is bacterial DNA found?</li>
+<li>Name one function of plasmids.</li>
+<li>Exam-style: Compare plant and animal cells. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>Photosynthesis.</li>
+<li>Free in the cytoplasm.</li>
+<li>Carry genes such as antibiotic resistance.</li>
+<li>Plant cells have chloroplasts and a cell wall; animal cells do not. Both have nuclei and cell membranes.</li>
+</ul>
+</div>
+</div>
+
+</details>
+<!-- =========================
+     PART B — BIOLOGY CONTENT
+     CHAPTERS 3–6 (DOUBLE BLOCK)
+     ========================= -->
+
+<!-- =========================
+     CHAPTER 3 — MICROSCOPY, MAGNIFICATION & CELL SIZE
+     ========================= -->
+<details id="ch3">
+<summary>Chapter 3: Microscopy, Magnification and Cell Size</summary>
+
+<div class="section">
+<h3>A) Key Points (Must Memorise)</h3>
+<ul>
+<li>Magnification = image size ÷ actual size.</li>
+<li>Resolution determines clarity, not magnification.</li>
+<li>Cells are small to maintain a high surface area : volume ratio.</li>
+<li>Electron microscopes have higher resolution than light microscopes.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions (Examiner Wording)</h3>
+<ul>
+<li><b>Magnification:</b> how many times larger an image is than the real object.</li>
+<li><b>Resolution:</b> ability to distinguish two close points as separate.</li>
+<li><b>Surface area : volume ratio:</b> relationship between surface area and volume of an object.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding (Step-by-Step)</h3>
+<ul>
+<li>Diffusion occurs across the cell surface.</li>
+<li>As cell size increases, volume increases faster than surface area.</li>
+<li>This reduces SA:V, slowing diffusion.</li>
+<li>Therefore cells divide or develop transport systems.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>D) Structures & Functions</h3>
+<ul>
+<li><b>Light microscope:</b> uses light; lower resolution.</li>
+<li><b>Electron microscope:</b> uses electrons; much higher resolution.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>E) Required Practical / Skills</h3>
+<ul>
+<li>Use scale bars to calculate actual size.</li>
+<li>Convert units: mm → µm → nm.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>F) Data & Calculations</h3>
+<div class="calc">
+Magnification = image size ÷ actual size
+
+Example:
+Image = 50 mm
+Magnification = ×500
+
+Actual size = 50 ÷ 500 = 0.1 mm = 100 µm
+</div>
+</div>
+
+<div class="section">
+<h3>G) Common Mistakes & Examiner Traps</h3>
+<div class="trap">
+“Higher magnification = better detail” → resolution determines detail.
+</div>
+</div>
+
+<div class="section">
+<h3>H) Exam Questions Bank</h3>
+<ul>
+<li>State the equation for magnification. (2)</li>
+<li>Explain why cells are small. (3)</li>
+<li>Compare light and electron microscopes. (4)</li>
+<li>Explain why multicellular organisms need transport systems. (6)</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>I) How to Answer in the Exam</h3>
+<div class="exam">
+6-mark focus: SA:V → diffusion distance → limitation → adaptation → conclusion.
+</div>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>What does resolution mean?</li>
+<li>Why does SA:V decrease as size increases?</li>
+<li>Which microscope has higher resolution?</li>
+<li>Exam-style: Calculate actual size from a scale bar. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>Ability to distinguish two close points.</li>
+<li>Volume increases faster than surface area.</li>
+<li>Electron microscope.</li>
+<li>Use scale bar length to find actual size.</li>
+</ul>
+</div>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 4 — SPECIALISED CELLS
+     ========================= -->
+<details id="ch4">
+<summary>Chapter 4: Specialised Cells</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Cells are specialised for specific functions.</li>
+<li>Structure is always linked to function.</li>
+<li>Examples include sperm, red blood cells, root hair cells.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions</h3>
+<ul>
+<li><b>Specialised cell:</b> cell adapted to carry out a particular function.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding</h3>
+<ul>
+<li>Different functions require different structures.</li>
+<li>Adaptations increase efficiency.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>D) Structures & Functions</h3>
+<ul>
+<li><b>Red blood cell:</b> biconcave shape, no nucleus, haemoglobin.</li>
+<li><b>Sperm cell:</b> tail for movement, many mitochondria, acrosome enzymes.</li>
+<li><b>Root hair cell:</b> long extension increases surface area.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>G) Common Mistakes</h3>
+<div class="trap">
+Listing adaptations without linking to function.
+</div>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>Name one adaptation of a sperm cell.</li>
+<li>Why do RBCs lack a nucleus?</li>
+<li>Which cell absorbs minerals?</li>
+<li>Exam-style: Explain two RBC adaptations. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>Tail for movement.</li>
+<li>More space for haemoglobin.</li>
+<li>Root hair cell.</li>
+<li>Biconcave shape increases SA; haemoglobin carries oxygen.</li>
+</ul>
+</div>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 5 — MOVEMENT OF SUBSTANCES
+     ========================= -->
+<details id="ch5">
+<summary>Chapter 5: Diffusion, Osmosis and Active Transport</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Diffusion: down concentration gradient.</li>
+<li>Osmosis: water through partially permeable membrane.</li>
+<li>Active transport: against gradient using energy.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions</h3>
+<ul>
+<li><b>Diffusion:</b> net movement from high to low concentration.</li>
+<li><b>Osmosis:</b> net movement of water through partially permeable membrane.</li>
+<li><b>Active transport:</b> movement against concentration gradient using energy.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding</h3>
+<ul>
+<li>Diffusion does not require energy.</li>
+<li>Active transport requires ATP from respiration.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>E) Required Practical</h3>
+<ul>
+<li>Osmosis in plant tissue (potato cylinders).</li>
+<li>IV: concentration of solution.</li>
+<li>DV: mass or length change.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>G) Examiner Traps</h3>
+<div class="trap">
+“Osmosis is diffusion of water anywhere” → must be through partially permeable membrane.
+</div>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>What is active transport used for?</li>
+<li>Which process uses energy?</li>
+<li>What membrane is required for osmosis?</li>
+<li>Exam-style: Compare diffusion and active transport. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>Absorbing ions/glucose against gradient.</li>
+<li>Active transport.</li>
+<li>Partially permeable membrane.</li>
+<li>Diffusion is passive; active transport uses energy and moves against gradient.</li>
+</ul>
+</div>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 6 — BIOLOGICAL MOLECULES & FOOD TESTS
+     ========================= -->
+<details id="ch6">
+<summary>Chapter 6: Biological Molecules and Food Tests</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Carbohydrates, proteins and lipids are essential nutrients.</li>
+<li>Specific reagents test for each molecule.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions</h3>
+<ul>
+<li><b>Protein:</b> large molecule made of amino acids.</li>
+<li><b>Lipid:</b> molecule used for energy storage and insulation.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>D) Required Practical</h3>
+<ul>
+<li>Starch: iodine → blue-black.</li>
+<li>Reducing sugar: Benedict’s + heat.</li>
+<li>Protein: Biuret test.</li>
+<li>Lipid: ethanol emulsion test.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>G) Common Mistakes</h3>
+<div class="trap">
+Forgetting to heat Benedict’s test.
+</div>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>Which test detects starch?</li>
+<li>What colour shows protein?</li>
+<li>Which test uses ethanol?</li>
+<li>Exam-style: Describe how to test for reducing sugars. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>Iodine test.</li>
+<li>Lilac/purple.</li>
+<li>Lipid emulsion test.</li>
+<li>Add Benedict’s, heat in water bath, observe colour change.</li>
+</ul>
+</div>
+</div>
+
+</details>
+<!-- =========================
+     PART B — BIOLOGY CONTENT
+     CHAPTERS 7–15
+     ========================= -->
+
+<!-- =========================
+     CHAPTER 7 — ENZYMES
+     ========================= -->
+<details id="ch7">
+<summary>Chapter 7: Enzymes</summary>
+
+<div class="section">
+<h3>A) Key Points (Must Memorise)</h3>
+<ul>
+<li>Enzymes are proteins that act as biological catalysts.</li>
+<li>They are specific to their substrate (lock-and-key model).</li>
+<li>Enzyme activity is affected by temperature, pH, and substrate concentration.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions (Examiner Wording)</h3>
+<ul>
+<li><b>Enzyme:</b> a biological catalyst that speeds up reactions without being used up.</li>
+<li><b>Active site:</b> region of an enzyme where the substrate binds.</li>
+<li><b>Denaturation:</b> permanent change in enzyme structure causing loss of function.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding</h3>
+<ul>
+<li>Substrate collides with active site → enzyme-substrate complex forms.</li>
+<li>At optimum temperature/pH, collision frequency is highest.</li>
+<li>High temperature breaks bonds → active site changes shape → denaturation.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>E) Required Practical / Skills</h3>
+<ul>
+<li>Investigate effect of temperature or pH on enzyme activity.</li>
+<li>IV: temperature or pH.</li>
+<li>DV: rate of reaction.</li>
+<li>Control: enzyme concentration, substrate volume, time.</li>
+<li>Exam asks: identify optimum conditions and explain shape of graph.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>G) Common Mistakes & Examiner Traps</h3>
+<div class="trap">
+“Enzymes stop working at low temperature” → reactions slow, enzyme not denatured.
+</div>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>What are enzymes made of?</li>
+<li>What happens at optimum temperature?</li>
+<li>What causes denaturation?</li>
+<li>Exam-style: Explain enzyme specificity. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>Proteins.</li>
+<li>Maximum reaction rate.</li>
+<li>High temperature or extreme pH.</li>
+<li>Active site shape fits only one substrate.</li>
+</ul>
+</div>
+</div>
+</details>
+
+<!-- =========================
+     CHAPTER 8 — PHOTOSYNTHESIS
+     ========================= -->
+<details id="ch8">
+<summary>Chapter 8: Photosynthesis</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Photosynthesis makes glucose using light energy.</li>
+<li>Occurs in chloroplasts containing chlorophyll.</li>
+<li>Limiting factors affect rate.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions</h3>
+<ul>
+<li><b>Photosynthesis:</b> process by which plants make glucose from carbon dioxide and water using light.</li>
+<li><b>Limiting factor:</b> factor in shortest supply limiting rate.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding</h3>
+<ul>
+<li>Light provides energy.</li>
+<li>CO₂ provides carbon.</li>
+<li>Temperature affects enzyme-controlled reactions.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>D) Structures & Functions</h3>
+<ul>
+<li><b>Palisade cells:</b> many chloroplasts for light absorption.</li>
+<li><b>Spongy mesophyll:</b> air spaces for gas diffusion.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>E) Required Practical</h3>
+<ul>
+<li>Test leaf for starch.</li>
+<li>Destarch → kill leaf → remove chlorophyll → iodine test.</li>
+</ul>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>Write the word equation.</li>
+<li>Name three limiting factors.</li>
+<li>Where does photosynthesis occur?</li>
+<li>Exam-style: Explain effect of temperature. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>Carbon dioxide + water → glucose + oxygen.</li>
+<li>Light, CO₂, temperature.</li>
+<li>Chloroplasts.</li>
+<li>Higher temp increases enzyme activity until optimum.</li>
+</ul>
+</div>
+</div>
+</details>
+
+<!-- =========================
+     CHAPTER 9 — HUMAN NUTRITION & DIGESTION
+     ========================= -->
+<details id="ch9">
+<summary>Chapter 9: Human Nutrition and Digestion</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Digestive enzymes break down large insoluble molecules.</li>
+<li>Absorption occurs in the small intestine.</li>
+<li>Villi increase surface area.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions</h3>
+<ul>
+<li><b>Digestion:</b> breakdown of large insoluble molecules into small soluble ones.</li>
+<li><b>Absorption:</b> movement of digested food into blood.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>D) Structures & Functions</h3>
+<ul>
+<li><b>Mouth:</b> chewing + amylase.</li>
+<li><b>Stomach:</b> protease + acid.</li>
+<li><b>Small intestine:</b> digestion + absorption.</li>
+<li><b>Villi:</b> large SA, thin walls, good blood supply.</li>
+</ul>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>Where does absorption occur?</li>
+<li>Name one digestive enzyme.</li>
+<li>What do villi increase?</li>
+<li>Exam-style: Explain villi adaptations. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>Small intestine.</li>
+<li>Amylase / protease / lipase.</li>
+<li>Surface area.</li>
+<li>Thin walls, large SA, rich blood supply.</li>
+</ul>
+</div>
+</div>
+</details>
+
+<!-- =========================
+     CHAPTER 10 — RESPIRATION
+     ========================= -->
+<details id="ch10">
+<summary>Chapter 10: Respiration</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Aerobic respiration uses oxygen.</li>
+<li>Anaerobic respiration releases less energy.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions</h3>
+<ul>
+<li><b>Aerobic respiration:</b> energy release using oxygen.</li>
+<li><b>Anaerobic respiration:</b> energy release without oxygen.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding</h3>
+<ul>
+<li>Aerobic: glucose + oxygen → CO₂ + water.</li>
+<li>Anaerobic (muscle): glucose → lactic acid.</li>
+</ul>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>Which releases more energy?</li>
+<li>Product of anaerobic respiration?</li>
+<li>Where does respiration occur?</li>
+<li>Exam-style: Compare aerobic and anaerobic. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>Aerobic.</li>
+<li>Lactic acid.</li>
+<li>Mitochondria.</li>
+<li>Aerobic uses oxygen, anaerobic does not.</li>
+</ul>
+</div>
+</div>
+</details>
+
+<!-- =========================
+     CHAPTER 11 — GAS EXCHANGE
+     ========================= -->
+<details id="ch11">
+<summary>Chapter 11: Gas Exchange</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Alveoli are adapted for efficient gas exchange.</li>
+<li>Diffusion moves gases.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>D) Structures & Functions</h3>
+<ul>
+<li><b>Alveoli:</b> large SA, thin walls, good blood supply.</li>
+</ul>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 12 — TRANSPORT IN HUMANS
+     ========================= -->
+<details id="ch12">
+<summary>Chapter 12: Transport in Humans</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Heart pumps blood.</li>
+<li>Arteries, veins, capillaries differ in structure.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>D) Structures & Functions</h3>
+<ul>
+<li><b>Arteries:</b> thick walls, high pressure.</li>
+<li><b>Veins:</b> valves prevent backflow.</li>
+<li><b>Capillaries:</b> thin walls for diffusion.</li>
+</ul>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 13 — TRANSPORT IN PLANTS
+     ========================= -->
+<details id="ch13">
+<summary>Chapter 13: Transport in Plants</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Xylem transports water/minerals.</li>
+<li>Phloem transports sugars.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>D) Structures & Functions</h3>
+<ul>
+<li><b>Xylem:</b> dead tubes, lignin support.</li>
+<li><b>Phloem:</b> sieve tubes + companion cells.</li>
+</ul>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 14 — EXCRETION & HOMEOSTASIS
+     ========================= -->
+<details id="ch14">
+<summary>Chapter 14: Excretion and Homeostasis</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Kidneys remove urea.</li>
+<li>Homeostasis maintains conditions.</li>
+</ul>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 15 — COORDINATION & RESPONSE
+     ========================= -->
+<details id="ch15">
+<summary>Chapter 15: Coordination and Response</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Nervous system coordinates responses.</li>
+<li>Reflex actions are automatic.</li>
+</ul>
+</div>
+
+</details>
+<!-- =========================
+     PART B — BIOLOGY CONTENT
+     CHAPTERS 18–FINAL
+     ========================= -->
+
+<!-- =========================
+     CHAPTER 18 — INHERITANCE: DNA, GENES & CHROMOSOMES
+     ========================= -->
+<details id="ch18">
+<summary>Chapter 18: Inheritance — DNA, Genes and Chromosomes</summary>
+
+<div class="section">
+<h3>A) Key Points (Must Memorise)</h3>
+<ul>
+<li>DNA carries genetic information.</li>
+<li>Genes are sections of DNA that code for proteins.</li>
+<li>Chromosomes are made of DNA and proteins.</li>
+<li>Body cells are diploid; gametes are haploid.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions (Examiner Wording)</h3>
+<ul>
+<li><b>DNA:</b> molecule that carries genetic information.</li>
+<li><b>Gene:</b> section of DNA that codes for a protein.</li>
+<li><b>Chromosome:</b> structure made of DNA carrying genes.</li>
+<li><b>Allele:</b> alternative form of a gene.</li>
+<li><b>Genotype:</b> genetic makeup of an organism.</li>
+<li><b>Phenotype:</b> observable characteristics of an organism.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding</h3>
+<ul>
+<li>Genes code for proteins.</li>
+<li>Proteins determine cell structure and function.</li>
+<li>Differences in alleles lead to variation in phenotype.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>G) Common Mistakes & Examiner Traps</h3>
+<div class="trap">
+“Genes are made of chromosomes” → chromosomes are made of DNA containing genes.
+</div>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>What does a gene code for?</li>
+<li>What is the difference between genotype and phenotype?</li>
+<li>Are gametes diploid or haploid?</li>
+<li>Exam-style: Explain how genes control characteristics. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>A protein.</li>
+<li>Genotype = genes; phenotype = observable features.</li>
+<li>Haploid.</li>
+<li>Genes code for proteins which determine cell structure and function.</li>
+</ul>
+</div>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 19 — INHERITANCE: PUNNETT SQUARES & SEX DETERMINATION
+     ========================= -->
+<details id="ch19">
+<summary>Chapter 19: Inheritance — Punnett Squares and Sex Determination</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Dominant alleles mask recessive alleles.</li>
+<li>Punnett squares predict genetic crosses.</li>
+<li>Sex is determined by X and Y chromosomes.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions</h3>
+<ul>
+<li><b>Dominant allele:</b> allele expressed when only one copy is present.</li>
+<li><b>Recessive allele:</b> allele expressed only when two copies are present.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding</h3>
+<ul>
+<li>Gametes contain one allele for each gene.</li>
+<li>Fertilisation combines alleles from both parents.</li>
+<li>Punnett squares show probability of offspring genotypes.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>F) Data & Calculations</h3>
+<div class="calc">
+Example cross:
+Bb × Bb
+
+Genotypes: BB, Bb, Bb, bb  
+Phenotype ratio: 3 dominant : 1 recessive
+</div>
+</div>
+
+<div class="section">
+<h3>G) Examiner Traps</h3>
+<div class="trap">
+Writing ratios without showing Punnett square.
+</div>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>What chromosome combination makes a male?</li>
+<li>What does a Punnett square show?</li>
+<li>How many alleles per gene?</li>
+<li>Exam-style: Complete a Punnett square. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>XY.</li>
+<li>Possible genotypes of offspring.</li>
+<li>Two.</li>
+<li>Show gametes, combinations, ratio.</li>
+</ul>
+</div>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 20 — VARIATION & NATURAL SELECTION
+     ========================= -->
+<details id="ch20">
+<summary>Chapter 20: Variation and Natural Selection</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Variation can be genetic or environmental.</li>
+<li>Natural selection leads to evolution.</li>
+<li>Organisms with advantageous traits survive and reproduce.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions</h3>
+<ul>
+<li><b>Variation:</b> differences between individuals of the same species.</li>
+<li><b>Natural selection:</b> process where organisms best adapted survive and reproduce.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding</h3>
+<ul>
+<li>Mutation creates new alleles.</li>
+<li>Environmental pressure selects advantageous traits.</li>
+<li>Allele frequency increases over generations.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>G) Examiner Traps</h3>
+<div class="trap">
+“Organisms choose to evolve” → evolution occurs over generations by selection.
+</div>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>Name one source of genetic variation.</li>
+<li>What increases survival chances?</li>
+<li>Does evolution occur in individuals?</li>
+<li>Exam-style: Explain natural selection. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>Mutation.</li>
+<li>Advantageous characteristics.</li>
+<li>No.</li>
+<li>Better-adapted organisms survive and reproduce.</li>
+</ul>
+</div>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 21 — ECOLOGY: FOOD CHAINS & ENERGY FLOW
+     ========================= -->
+<details id="ch21">
+<summary>Chapter 21: Ecology — Food Chains and Energy Flow</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Energy flows through ecosystems.</li>
+<li>Food chains show feeding relationships.</li>
+<li>Energy is lost between trophic levels.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions</h3>
+<ul>
+<li><b>Producer:</b> organism that makes its own food.</li>
+<li><b>Consumer:</b> organism that eats others.</li>
+<li><b>Trophic level:</b> feeding position in a food chain.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding</h3>
+<ul>
+<li>Energy is transferred by feeding.</li>
+<li>Energy lost as heat, movement, waste.</li>
+</ul>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>What is a producer?</li>
+<li>Where is energy lost?</li>
+<li>What does a food chain show?</li>
+<li>Exam-style: Explain energy loss between trophic levels. (4)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>Organism that photosynthesises.</li>
+<li>Heat, waste, movement.</li>
+<li>Feeding relationships.</li>
+<li>Energy lost through respiration and waste.</li>
+</ul>
+</div>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 22 — CYCLES & HUMAN IMPACT
+     ========================= -->
+<details id="ch22">
+<summary>Chapter 22: Cycles and Human Impact</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Carbon and nitrogen are recycled.</li>
+<li>Human activity affects ecosystems.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>C) Core Understanding</h3>
+<ul>
+<li>Carbon cycle includes respiration, photosynthesis, combustion.</li>
+<li>Human actions increase atmospheric CO₂.</li>
+</ul>
+</div>
+
+</details>
+
+<!-- =========================
+     CHAPTER 23 — USE OF BIOLOGICAL RESOURCES
+     ========================= -->
+<details id="ch23">
+<summary>Chapter 23: Use of Biological Resources</summary>
+
+<div class="section">
+<h3>A) Key Points</h3>
+<ul>
+<li>Selective breeding improves yield.</li>
+<li>Biotechnology uses microorganisms.</li>
+<li>Sustainability is essential.</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>B) Definitions</h3>
+<ul>
+<li><b>Selective breeding:</b> breeding organisms with desired characteristics.</li>
+<li><b>Sustainability:</b> meeting present needs without compromising future generations.</li>
+</ul>
+</div>
+
+<div class="quick">
+<b>Quick Recall</b>
+<ul>
+<li>Why is selective breeding used?</li>
+<li>Give one example of biotechnology.</li>
+<li>What is sustainability?</li>
+<li>Exam-style: Evaluate selective breeding. (6)</li>
+</ul>
+<button onclick="toggleAnswers(this)">Show answers</button>
+<div class="answer">
+<ul>
+<li>To increase desirable traits.</li>
+<li>Fermentation.</li>
+<li>Using resources responsibly.</li>
+<li>Include advantages and disadvantages.</li>
+</ul>
+</div>
+</div>
+
+</details>
+<!-- =========================
+     PART C — FINAL CLOSING
+     ========================= -->
+
+<footer>
+  <b>Pearson Edexcel International GCSE Biology (9–1) — 4BI1</b><br>
+  Exam-ready notes written in examiner / mark-scheme wording.<br>
+  © wupeggar
+</footer>
+
+</body>
+</html>
